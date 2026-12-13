@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f6">
+  <title>จดหมายถึงคนพิเศษ 💌</title>
+  <meta name="description" content="พื้นที่เล็ก ๆ ที่เต็มไปด้วยความรัก สำหรับคนพิเศษของฉัน">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;500;600;700&display=swap');
+    :root{--pink:#f7a9c4;--deep:#d95f91;--ink:#65465a;--cream:#fff9fb;--lav:#eee5ff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:'Mali',cursive;background:linear-gradient(145deg,#fff4f7 0%,#fffafd 48%,#f3edff 100%);min-height:100vh;overflow-x:hidden}
+    button{font:inherit;cursor:pointer}
+    .sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .sparkle{position:absolute;opacity:.45;animation:floatUp linear infinite}
+    @keyframes floatUp{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+    .wrap{position:relative;z-index:1;width:min(960px,92%);margin:auto}
+    header{text-align:center;padding:34px 0 12px}
+    .tiny{font-size:.9rem;letter-spacing:.08em;color:#b77b9a}
+    .logo{font-family:'Itim',cursive;font-size:clamp(2.2rem,7vw,4.2rem);color:var(--deep);margin:4px 0;text-shadow:3px 4px 0 #ffe0eb}
+    .subtitle{margin:0;color:#98768b}
+    .hero{display:grid;place-items:center;text-align:center;padding:38px 0 54px}
+    .envelope{width:min(190px,48vw);height:145px;position:relative;margin:12px auto 28px;filter:drop-shadow(0 14px 18px #d98aaa38);cursor:pointer;transition:.25s}
+    .envelope:hover{transform:translateY(-7px) rotate(-2deg)}
+    .env-body{position:absolute;inset:0;background:#f8b5ce;border-radius:14px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+    .env-flap{position:absolute;inset:0;background:#ffd3e2;clip-path:polygon(0 0,100% 0,50% 63%);border-radius:12px}
+    .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:2.3rem}
+    h2{font-family:'Itim',cursive;font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 8px;color:#c95d8c}
+    .hero p{max-width:580px;line-height:1.9;margin:6px auto 22px}
+    .btn{border:0;border-radius:999px;padding:13px 25px;background:linear-gradient(135deg,#f49cbd,#d979a5);color:white;box-shadow:0 8px 18px #d979a544;transition:.2s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 22px #d979a555}
+    .btn.secondary{background:#fff;color:#bf6c94;border:1px solid #f2c4d7;box-shadow:none}
+    .letter{display:none;background:#fffdfd;border:1px solid #f8d9e5;border-radius:28px;padding:clamp(22px,5vw,48px);box-shadow:0 18px 55px #c77a9c20;margin:0 auto 55px;max-width:760px;animation:pop .5s ease}
+    .letter.show{display:block}
+    @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+    .letter p{line-height:2;margin:12px 0}
+    .signature{text-align:right;color:#d16e99;font-family:'Itim',cursive;font-size:1.5rem;margin-top:24px}
+    .memories{padding:8px 0 58px;text-align:center}
+    .memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .memory{min-height:190px;border-radius:22px;background:linear-gradient(145deg,#ffe1ec,#f0e7ff);border:1px solid #fff;display:grid;place-items:center;padding:18px;box-shadow:0 10px 25px #b982a51c}
+    .memory .emoji{font-size:2.7rem}
+    .memory span:last-child{font-size:.9rem;color:#98768b}
+    .note{font-size:.82rem;color:#a88a9c;margin-top:12px}
+    footer{text-align:center;padding:22px 0 38px;color:#b18da2;font-size:.85rem}
+    .heart{position:fixed;z-index:5;pointer-events:none;animation:heartFly 1.8s ease-out forwards}
+    @keyframes heartFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 180px)) rotate(var(--rot)) scale(1.5)}}
+    .music{position:fixed;right:18px;bottom:18px;z-index:10;border:1px solid #f2c4d7;background:#ffffffdf;color:#bd6b92;border-radius:999px;padding:10px 15px;box-shadow:0 6px 20px #b982a522}
+    @media(max-width:650px){header{padding-top:25px}.hero{padding:26px 0 42px}.memory-grid{grid-template-columns:1fr;gap:12px}.memory{min-height:135px}.music{right:10px;bottom:10px}}
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+  <main class="wrap">
+    <header>
+      <div class="tiny">A LITTLE WEBSITE MADE WITH LOVE</div>
+      <h1 class="logo">For Someone Special ♡</h1>
+      <p class="subtitle">มีบางอย่างอยากบอกเธอ...</p>
+    </header>
+
+    <section class="hero">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="เปิดจดหมายรัก">
+        <div class="env-body"></div><div class="env-flap"></div><div class="seal">💗</div>
+      </div>
+      <h2>ถึงคนที่พิเศษที่สุดของฉัน</h2>
+      <p>บางครั้งคำพูดก็อาจบอกความรู้สึกได้ไม่หมด<br>เลยอยากทำพื้นที่เล็ก ๆ นี้ขึ้นมา เพื่อบอกเธอว่าเธอมีความหมายมากแค่ไหน</p>
+      <button class="btn" id="openLetter">เปิดจดหมายของเรา 💌</button>
+    </section>
+
+    <article class="letter" id="letter">
+      <div class="tiny">A LETTER FROM MY HEART</div>
+      <h2>ถึงเธอคนเก่ง ♡</h2>
+      <p>ขอบคุณที่เข้ามาเป็นรอยยิ้ม เป็นความสบายใจ และเป็นเรื่องราวดี ๆ ในทุกวันของฉันนะ</p>
+      <p>ไม่ว่าวันข้างหน้าจะมีเรื่องอะไรเกิดขึ้น ฉันก็อยากจะค่อย ๆ เรียนรู้ เติบโต และสร้างความทรงจำดี ๆ ไปพร้อมกับเธอ</p>
+      <p>อาจไม่ได้เป็นคนที่สมบูรณ์แบบ แต่จะตั้งใจรัก ดูแล และอยู่ข้าง ๆ เธอให้ดีที่สุดเลย</p>
+      <p>รักเธอมาก ๆ นะ ขอบคุณที่เป็นเธอ ♡</p>
+      <div class="signature">ด้วยรักทั้งหมดที่มี 💗</div>
+    </article>
+
+    <section class="memories">
+      <div class="tiny">OUR LITTLE WORLD</div>
+      <h2>กล่องความทรงจำของเรา</h2>
+      <p>พื้นที่เก็บช่วงเวลาดี ๆ ที่อยากจดจำตลอดไป</p>
+      <div class="memory-grid">
+        <div class="memory"><span class="emoji">🌷</span><strong>รอยยิ้มของเธอ</strong><span>สิ่งเล็ก ๆ ที่ทำให้วันธรรมดาพิเศษขึ้น</span></div>
+        <div class="memory"><span class="emoji">🧸</span><strong>ช่วงเวลาของเรา</strong><span>ทุกนาทีที่ได้อยู่ด้วยกันมีความหมาย</span></div>
+        <div class="memory"><span class="emoji">🌙</span><strong>วันข้างหน้า</strong><span>ยังมีเรื่องราวดี ๆ ให้เราเขียนอีกมากมาย</span></div>
+      </div>
+      <p class="note">♡ สามารถเปลี่ยนข้อความและเพิ่มรูปคู่ของคุณในส่วนนี้ได้ ♡</p>
+    </section>
+    <footer>Made with ♡ just for you · 2026</footer>
+  </main>
+
+  <button class="music" id="musicBtn" type="button" aria-label="เปิดหรือปิดเพลง">♫ เพลงของเรา: ปิด</button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <script>
+    const letter = document.getElementById('letter');
+    const openLetter = () => {
+      letter.classList.add('show');
+      letter.scrollIntoView({behavior:'smooth',block:'center'});
+      burstHearts();
+    };
+    document.getElementById('openLetter').addEventListener('click', openLetter);
+    document.getElementById('envelope').addEventListener('click', openLetter);
+    document.getElementById('envelope').addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){e.preventDefault();openLetter();}
+    });
+
+    function burstHearts(){
+      for(let i=0;i<22;i++){
+        const h=document.createElement('span');h.className='heart';h.textContent=['💗','💕','♡','💖'][i%4];
+        h.style.left=(35+Math.random()*30)+'vw';h.style.top=(45+Math.random()*25)+'vh';
+        h.style.fontSize=(16+Math.random()*22)+'px';h.style.setProperty('--dx',(Math.random()*260-130)+'px');
+        h.style.setProperty('--rot',(Math.random()*100-50)+'deg');document.body.appendChild(h);
+        setTimeout(()=>h.remove(),1900);
+      }
+    }
+    const sparkles=document.getElementById('sparkles');
+    for(let i=0;i<18;i++){
+      const s=document.createElement('span');s.className='sparkle';s.textContent=['♡','✦','♥'][i%3];
+      s.style.left=Math.random()*100+'%';s.style.animationDuration=(12+Math.random()*18)+'s';
+      s.style.animationDelay=(-Math.random()*25)+'s';s.style.fontSize=(12+Math.random()*18)+'px';sparkles.appendChild(s);
+    }
+    // ใส่ URL ไฟล์เพลงของคุณในตัวแปรนี้ได้ เช่น ./music/song.mp3
+    const MUSIC_URL = '';
+    const audio=document.getElementById('bgMusic');const musicBtn=document.getElementById('musicBtn');
+    musicBtn.addEventListener('click',async()=>{
+      if(!MUSIC_URL){musicBtn.textContent='♫ เพิ่มไฟล์เพลงในโค้ดก่อนนะ';return;}
+      if(audio.paused){audio.src=MUSIC_URL;try{await audio.play();musicBtn.textContent='♫ เพลงของเรา: เล่นอยู่';}catch(e){musicBtn.textContent='แตะอีกครั้งเพื่อเล่นเพลง';}}
+      else{audio.pause();musicBtn.textContent='♫ เพลงของเรา: ปิด';}
+    });
+    document.addEventListener('click',e=>{
+      if(e.target.closest('button,.envelope'))return;
+      const h=document.createElement('span');h.className='heart';h.textContent='💗';
+      h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.setProperty('--dx',(Math.random()*100-50)+'px');
+      h.style.setProperty('--rot','15deg');document.body.appendChild(h);setTimeout(()=>h.remove(),1900);
+    });
+  </script>
+</body>
+</html>
