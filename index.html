@@ -46,8 +46,7 @@
     footer{text-align:center;padding:22px 0 38px;color:#b18da2;font-size:.85rem}
     .heart{position:fixed;z-index:5;pointer-events:none;animation:heartFly 1.8s ease-out forwards}
     @keyframes heartFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% - 180px)) rotate(var(--rot)) scale(1.5)}}
-    .music{position:fixed;right:18px;bottom:18px;z-index:10;border:1px solid #f2c4d7;background:#ffffffdf;color:#bd6b92;border-radius:999px;padding:10px 15px;box-shadow:0 6px 20px #b982a522}
-    @media(max-width:650px){header{padding-top:25px}.hero{padding:26px 0 42px}.memory-grid{grid-template-columns:1fr;gap:12px}.memory{min-height:135px}.music{right:10px;bottom:10px}}
+    @media(max-width:650px){header{padding-top:25px}.hero{padding:26px 0 42px}}
   </style>
 </head>
 <body>
@@ -77,8 +76,6 @@
     </section>
   </main>
 
-  <button class="music" id="musicBtn" type="button" aria-label="เปิดหรือปิดเพลง">♫ เพลงของเรา: ปิด</button>
-  <audio id="bgMusic" loop preload="none"></audio>
 
   <script>
     const letter = document.getElementById('letter');
@@ -108,14 +105,6 @@
       s.style.left=Math.random()*100+'%';s.style.animationDuration=(12+Math.random()*18)+'s';
       s.style.animationDelay=(-Math.random()*25)+'s';s.style.fontSize=(12+Math.random()*18)+'px';sparkles.appendChild(s);
     }
-    // ใส่ URL ไฟล์เพลงของคุณในตัวแปรนี้ได้ เช่น ./music/song.mp3
-    const MUSIC_URL = '';
-    const audio=document.getElementById('bgMusic');const musicBtn=document.getElementById('musicBtn');
-    musicBtn.addEventListener('click',async()=>{
-      if(!MUSIC_URL){musicBtn.textContent='♫ เพิ่มไฟล์เพลงในโค้ดก่อนนะ';return;}
-      if(audio.paused){audio.src=MUSIC_URL;try{await audio.play();musicBtn.textContent='♫ เพลงของเรา: เล่นอยู่';}catch(e){musicBtn.textContent='แตะอีกครั้งเพื่อเล่นเพลง';}}
-      else{audio.pause();musicBtn.textContent='♫ เพลงของเรา: ปิด';}
-    });
     document.addEventListener('click',e=>{
       if(e.target.closest('button,.envelope'))return;
       const h=document.createElement('span');h.className='heart';h.textContent='💗';
